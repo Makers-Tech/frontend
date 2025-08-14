@@ -1,6 +1,7 @@
 // /frontend/src/app/products/page.tsx
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 async function getProducts() {
   try {
@@ -25,23 +26,25 @@ export default async function ProductsPage() {
       </h1>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {products.map((product: any) => (
-          <Card key={product.id} className="overflow-hidden group">
-            <img
-              src={product.image_url || "https://placehold.co/600x400"}
-              alt={product.name}
-              className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-            />
-            <CardContent className="p-4">
-              <h3 className="font-semibold text-lg">{product.name}</h3>
-              <p className="text-sm text-muted-foreground h-10">
-                {product.description}
-              </p>
-              <div className="flex justify-between items-center mt-4">
-                <p className="font-bold text-xl">${product.price}</p>
-                <Button>Añadir al carrito</Button>
-              </div>
-            </CardContent>
-          </Card>
+          <Link href={`/products/${product.id}`} key={product.id}>
+            <Card key={product.id} className="overflow-hidden group">
+              <img
+                src={product.image_url || "https://placehold.co/600x400"}
+                alt={product.name}
+                className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <CardContent className="p-4">
+                <h3 className="font-semibold text-lg">{product.name}</h3>
+                <p className="text-sm text-muted-foreground h-10">
+                  {product.description}
+                </p>
+                <div className="flex justify-between items-center mt-4">
+                  <p className="font-bold text-xl">${product.price}</p>
+                  <Button>Detalles</Button>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
         ))}
       </div>
     </div>

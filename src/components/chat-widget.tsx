@@ -21,12 +21,7 @@ export function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.95 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="
-              fixed bottom-24 right-5
-              h-[70vh] w-[400px] max-w-[90vw]
-              rounded-lg border bg-background shadow-2xl
-              flex flex-col overflow-hidden
-            "
+            className="fixed bottom-24 right-5 h-[70vh] w-[400px] max-w-[90vw] rounded-lg border bg-background shadow-2xl flex flex-col"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b shrink-0">
@@ -50,7 +45,7 @@ export function ChatWidget() {
             </div>
 
             {/* Contenido (debe poder encoger para permitir scroll interno) */}
-            <div className="flex-1 min-h-0 p-4">
+            <div className="flex-grow p-4 overflow-hidden">
               <ChatInterface onClose={() => setIsOpen(false)} />
             </div>
           </motion.div>

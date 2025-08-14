@@ -56,7 +56,7 @@ export function InventoryChart({ data }: ChartProps) {
         bg-background/60 backdrop-blur
       "
     >
-      <ResponsiveContainer width="100%" height={360}>
+      <ResponsiveContainer width="100%" aspect={16 / 9} minHeight={220}>
         <BarChart
           data={data}
           accessibilityLayer
@@ -72,7 +72,7 @@ export function InventoryChart({ data }: ChartProps) {
             height={36}
             tickMargin={10}
             // Mantén etiquetas cortas para evitar solapado
-            tickFormatter={(value) => String(value).slice(0, 6)}
+            tickFormatter={(value) => String(value).slice(0, 12)}
             className="text-xs md:text-sm fill-muted-foreground"
           />
 
